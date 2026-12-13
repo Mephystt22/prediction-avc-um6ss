@@ -1,0 +1,247 @@
+{
+  "exploration": {
+    "nb_lignes": 5110,
+    "nb_colonnes": 12,
+    "compte_cible": {
+      "0": 4861,
+      "1": 249
+    },
+    "prop_positifs_pct": 4.87,
+    "prop_negatifs_pct": 95.13,
+    "manquants_par_col": {
+      "id": 0,
+      "gender": 0,
+      "age": 0,
+      "hypertension": 0,
+      "heart_disease": 0,
+      "ever_married": 0,
+      "work_type": 0,
+      "Residence_type": 0,
+      "avg_glucose_level": 0,
+      "bmi": 201,
+      "smoking_status": 0,
+      "stroke": 0
+    },
+    "nb_unknown_tabac": 1544,
+    "pct_unknown_tabac": 30.22,
+    "nb_gender_other": 1,
+    "nb_doublons_lignes": 0,
+    "nb_doublons_id": 0,
+    "zeros_impossibles": {
+      "age": 0,
+      "avg_glucose_level": 0,
+      "bmi": 0
+    },
+    "stats_numeriques": {
+      "age": {
+        "q1": 25.0,
+        "mediane": 45.0,
+        "moyenne": 43.23,
+        "ecart_type": 22.61,
+        "min": 0.08,
+        "max": 82.0,
+        "q3": 61.0,
+        "borne_sup_iqr": 115.0,
+        "nb_outliers": 0
+      },
+      "avg_glucose_level": {
+        "q1": 77.25,
+        "mediane": 91.88,
+        "moyenne": 106.15,
+        "ecart_type": 45.28,
+        "min": 55.12,
+        "max": 271.74,
+        "q3": 114.09,
+        "borne_sup_iqr": 169.36,
+        "nb_outliers": 627
+      },
+      "bmi": {
+        "q1": 23.5,
+        "mediane": 28.1,
+        "moyenne": 28.89,
+        "ecart_type": 7.85,
+        "min": 10.3,
+        "max": 97.6,
+        "q3": 33.1,
+        "borne_sup_iqr": 47.5,
+        "nb_outliers": 110
+      }
+    }
+  },
+  "entrainement": {
+    "decoupage": {
+      "n_train": 4088,
+      "n_test": 1022,
+      "positifs_train": 199,
+      "positifs_test": 50,
+      "colonnes_exclues": [
+        "id"
+      ],
+      "colonnes_numeriques": [
+        "age",
+        "avg_glucose_level",
+        "bmi"
+      ],
+      "colonnes_categorielles": [
+        "gender",
+        "hypertension",
+        "heart_disease",
+        "ever_married",
+        "work_type",
+        "Residence_type",
+        "smoking_status"
+      ]
+    },
+    "comparaison_ponderation": [
+      {
+        "modele": "Régression Logistique",
+        "strategie": "Sans pondération (None)",
+        "rappel": 0.02,
+        "f1": 0.0392156862745098
+      },
+      {
+        "modele": "Forêt Aléatoire",
+        "strategie": "Sans pondération (None)",
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      {
+        "modele": "SVM (RBF)",
+        "strategie": "Sans pondération (None)",
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      {
+        "modele": "Régression Logistique",
+        "strategie": "Avec class_weight='balanced'",
+        "rappel": 0.8,
+        "f1": 0.2359882005899705
+      },
+      {
+        "modele": "Forêt Aléatoire",
+        "strategie": "Avec class_weight='balanced'",
+        "rappel": 0.64,
+        "f1": 0.23529411764705882
+      },
+      {
+        "modele": "SVM (RBF)",
+        "strategie": "Avec class_weight='balanced'",
+        "rappel": 0.66,
+        "f1": 0.21359223300970873
+      }
+    ],
+    "modeles": {
+      "Arbre de Décision": {
+        "meilleurs_hyperparametres": {
+          "max_depth": 10,
+          "min_samples_leaf": 10
+        },
+        "f1_cv_5plis_moyenne": 0.2226,
+        "f1_cv_5plis_std": 0.0215,
+        "exactitude_test": 0.7906,
+        "precision_test": 0.1339,
+        "rappel_sensibilite_test": 0.6,
+        "specificite_test": 0.8004,
+        "f1_test": 0.219,
+        "auc_roc_test": 0.7084,
+        "coherence_seuil_proba": 1.0,
+        "matrice_confusion": {
+          "VN": 778,
+          "FP": 194,
+          "FN": 20,
+          "VP": 30
+        },
+        "rapport_classification": "               precision    recall  f1-score   support\n\nPas d'AVC (0)       0.97      0.80      0.88       972\n      AVC (1)       0.13      0.60      0.22        50\n\n     accuracy                           0.79      1022\n    macro avg       0.55      0.70      0.55      1022\n weighted avg       0.93      0.79      0.85      1022\n"
+      },
+      "Forêt Aléatoire": {
+        "meilleurs_hyperparametres": {
+          "max_depth": 10,
+          "min_samples_leaf": 5,
+          "n_estimators": 300
+        },
+        "f1_cv_5plis_moyenne": 0.2487,
+        "f1_cv_5plis_std": 0.0271,
+        "exactitude_test": 0.8121,
+        "precision_test": 0.1743,
+        "rappel_sensibilite_test": 0.76,
+        "specificite_test": 0.8148,
+        "f1_test": 0.2836,
+        "auc_roc_test": 0.8278,
+        "coherence_seuil_proba": 1.0,
+        "matrice_confusion": {
+          "VN": 792,
+          "FP": 180,
+          "FN": 12,
+          "VP": 38
+        },
+        "rapport_classification": "               precision    recall  f1-score   support\n\nPas d'AVC (0)       0.99      0.81      0.89       972\n      AVC (1)       0.17      0.76      0.28        50\n\n     accuracy                           0.81      1022\n    macro avg       0.58      0.79      0.59      1022\n weighted avg       0.95      0.81      0.86      1022\n"
+      },
+      "SVM": {
+        "meilleurs_hyperparametres": {
+          "C": 1.0,
+          "kernel": "linear"
+        },
+        "f1_cv_5plis_moyenne": 0.2212,
+        "f1_cv_5plis_std": 0.0129,
+        "exactitude_test": 0.7319,
+        "precision_test": 0.134,
+        "rappel_sensibilite_test": 0.82,
+        "specificite_test": 0.7274,
+        "f1_test": 0.2303,
+        "auc_roc_test": 0.8419,
+        "coherence_seuil_proba": 0.7025,
+        "matrice_confusion": {
+          "VN": 707,
+          "FP": 265,
+          "FN": 9,
+          "VP": 41
+        },
+        "rapport_classification": "               precision    recall  f1-score   support\n\nPas d'AVC (0)       0.99      0.73      0.84       972\n      AVC (1)       0.13      0.82      0.23        50\n\n     accuracy                           0.73      1022\n    macro avg       0.56      0.77      0.53      1022\n weighted avg       0.95      0.73      0.81      1022\n"
+      },
+      "Régression Logistique": {
+        "meilleurs_hyperparametres": {
+          "C": 0.05
+        },
+        "f1_cv_5plis_moyenne": 0.2314,
+        "f1_cv_5plis_std": 0.0141,
+        "exactitude_test": 0.7456,
+        "precision_test": 0.1379,
+        "rappel_sensibilite_test": 0.8,
+        "specificite_test": 0.7428,
+        "f1_test": 0.2353,
+        "auc_roc_test": 0.8419,
+        "coherence_seuil_proba": 1.0,
+        "matrice_confusion": {
+          "VN": 722,
+          "FP": 250,
+          "FN": 10,
+          "VP": 40
+        },
+        "rapport_classification": "               precision    recall  f1-score   support\n\nPas d'AVC (0)       0.99      0.74      0.85       972\n      AVC (1)       0.14      0.80      0.24        50\n\n     accuracy                           0.75      1022\n    macro avg       0.56      0.77      0.54      1022\n weighted avg       0.94      0.75      0.82      1022\n"
+      },
+      "KNN": {
+        "meilleurs_hyperparametres": {
+          "n_neighbors": 3,
+          "weights": "distance"
+        },
+        "f1_cv_5plis_moyenne": 0.0978,
+        "f1_cv_5plis_std": 0.0504,
+        "exactitude_test": 0.9344,
+        "precision_test": 0.0952,
+        "rappel_sensibilite_test": 0.04,
+        "specificite_test": 0.9805,
+        "f1_test": 0.0563,
+        "auc_roc_test": 0.567,
+        "coherence_seuil_proba": 1.0,
+        "matrice_confusion": {
+          "VN": 953,
+          "FP": 19,
+          "FN": 48,
+          "VP": 2
+        },
+        "rapport_classification": "               precision    recall  f1-score   support\n\nPas d'AVC (0)       0.95      0.98      0.97       972\n      AVC (1)       0.10      0.04      0.06        50\n\n     accuracy                           0.93      1022\n    macro avg       0.52      0.51      0.51      1022\n weighted avg       0.91      0.93      0.92      1022\n"
+      }
+    },
+    "modele_retenu": "Régression Logistique"
+  }
+}

@@ -1,0 +1,6 @@
+Algorithme,Meilleurs hyperparamètres,F1 CV (5 plis),Exactitude,Précision,Rappel (Sensibilité),Spécificité,F1-score (Test),AUC-ROC,VP,FN,FP,VN
+Arbre de Décision,"{'max_depth': 10, 'min_samples_leaf': 10}",0.2226 ± 0.0215,0.7906,0.1339,0.6,0.8004,0.219,0.7084,30,20,194,778
+Forêt Aléatoire,"{'max_depth': 10, 'min_samples_leaf': 5, 'n_estimators': 300}",0.2487 ± 0.0271,0.8121,0.1743,0.76,0.8148,0.2836,0.8278,38,12,180,792
+SVM,"{'C': 1.0, 'kernel': 'linear'}",0.2212 ± 0.0129,0.7319,0.134,0.82,0.7274,0.2303,0.8419,41,9,265,707
+Régression Logistique,{'C': 0.05},0.2314 ± 0.0141,0.7456,0.1379,0.8,0.7428,0.2353,0.8419,40,10,250,722
+KNN,"{'n_neighbors': 3, 'weights': 'distance'}",0.0978 ± 0.0504,0.9344,0.0952,0.04,0.9805,0.0563,0.567,2,48,19,953

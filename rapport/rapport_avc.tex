@@ -1,0 +1,768 @@
+\documentclass[10pt,a4paper]{article}
+
+% ============================================================================
+% ENCODAGE, LANGUE ET TYPOGRAPHIE
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ============================================================================
+% MISE EN PAGE ET COULEURS
+% ============================================================================
+\usepackage[top=1.85cm,bottom=1.85cm,left=1.85cm,right=1.85cm,headheight=14pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.06}
+\setlength{\parskip}{0.32em}
+\setlength{\parindent}{0pt}
+\emergencystretch=2em
+
+\usepackage[table]{xcolor}
+\definecolor{um6green}{RGB}{18,108,58}
+\definecolor{um6blue}{RGB}{24,98,168}
+\definecolor{um6red}{RGB}{192,42,42}
+\definecolor{darkslate}{RGB}{33,47,61}
+\definecolor{softgray}{RGB}{245,247,250}
+\definecolor{bordergray}{RGB}{205,212,220}
+\definecolor{codebg}{RGB}{248,249,251}
+
+% ============================================================================
+% TABLEAUX, FIGURES, BOÎTES ET DIAGRAMMES
+% ============================================================================
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=footnotesize,labelfont={bf,color=darkslate},skip=4pt}
+
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt,itemsep=1.5pt,leftmargin=1.35em}
+\setlist[enumerate]{topsep=2pt,itemsep=1.5pt,leftmargin=1.55em}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,babel}
+
+\usepackage{listings}
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\bfseries\color{um6blue},
+    commentstyle=\itshape\color{um6green},
+    stringstyle=\color{um6red},
+    numberstyle=\tiny\color{gray},
+    numbers=left,
+    numbersep=6pt,
+    frame=single,
+    rulecolor=\color{bordergray},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    literate=
+      {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1
+      {à}{{\`a}}1 {â}{{\^a}}1 {ù}{{\`u}}1 {û}{{\^u}}1
+      {î}{{\^i}}1 {ï}{{\"i}}1 {ô}{{\^o}}1 {ç}{{\c{c}}}1
+      {É}{{\'E}}1 {È}{{\`E}}1 {À}{{\`A}}1 {Ç}{{\c{C}}}1
+      {œ}{{\oe}}1 {°}{{\textdegree}}1 {±}{{$\pm$}}1
+}
+
+% ============================================================================
+% EN-TÊTES, TITRES ET LIENS HYPERTEXTES
+% ============================================================================
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{gray}{UM6SS -- Licence Informatique Décisionnelle en Santé Digitale}}
+\fancyhead[R]{\footnotesize\textcolor{gray}{Mini-projet IA : Prédiction de l'AVC}}
+\fancyfoot[C]{\footnotesize\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\titlespacing*{\subsection}{0pt}{0.85em}{0.3em}
+\titlespacing*{\subsubsection}{0pt}{0.65em}{0.2em}
+\titleformat{\section}
+  {\large\bfseries\color{um6blue}}
+  {\thesection.}{0.45em}{}[\titlerule]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{darkslate}}
+  {\thesubsection}{0.45em}{}
+\titleformat{\subsubsection}
+  {\small\bfseries\color{um6green}}
+  {\thesubsubsection}{0.45em}{}
+
+\usepackage[colorlinks=true,linkcolor=um6blue,urlcolor=um6blue,citecolor=um6green]{hyperref}
+
+% Boîtes pédagogiques personnalisées
+\newtcolorbox{encadrecle}[1]{
+    colback=softgray,
+    colframe=um6blue,
+    fonttitle=\bfseries\small,
+    title=#1,
+    boxrule=0.75pt,
+    arc=3pt,
+    left=7pt,right=7pt,top=5pt,bottom=5pt,
+    breakable
+}
+
+\newtcolorbox{alerteclinique}[1]{
+    colback=um6red!5!white,
+    colframe=um6red,
+    fonttitle=\bfseries\small,
+    title=#1,
+    boxrule=0.75pt,
+    arc=3pt,
+    left=7pt,right=7pt,top=5pt,bottom=5pt,
+    breakable
+}
+
+% ============================================================================
+% DÉBUT DU DOCUMENT
+% ============================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------------
+% PAGE 1 : PAGE DE GARDE OFFICIELLE
+% ----------------------------------------------------------------------------
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{minipage}{0.47\textwidth}
+        \raggedright
+        \includegraphics[width=0.92\linewidth,height=1.7cm,keepaspectratio]{assets/um6ss_logo.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.47\textwidth}
+        \raggedleft
+        \includegraphics[width=0.92\linewidth,height=1.7cm,keepaspectratio]{assets/esim6_logo.png}
+    \end{minipage}
+
+    \vspace{1.1cm}
+    \begin{center}
+        {\large\bfseries\textcolor{darkslate}{UNIVERSITÉ MOHAMMED VI DES SCIENCES ET DE LA SANTÉ (UM6SS)}}\\[0.2cm]
+        {\normalsize\textcolor{darkslate}{École Supérieure Mohammed VI d'Ingénieurs en Sciences de la Santé -- Rabat}}\\[0.35cm]
+        {\normalsize\itshape 3\textsuperscript{e} Année Licence Informatique Décisionnelle en Santé Digitale}\\[0.2cm]
+        {\normalsize\bfseries Module : Introduction à l'Intelligence Artificielle}
+
+        \vspace{1.0cm}
+        \begin{tcolorbox}[
+            colback=softgray,
+            colframe=um6blue,
+            boxrule=1.3pt,
+            arc=5pt,
+            top=13pt,bottom=13pt,left=12pt,right=12pt
+        ]
+            \centering
+            {\small\bfseries\textcolor{um6green}{RAPPORT DE MINI-PROJET}}\\[0.3cm]
+            {\LARGE\bfseries\textcolor{darkslate}{Du Jeu de Données Médicales à une Application\\[0.15cm] d'Aide au Dépistage du Risque d'AVC}}\\[0.3cm]
+            {\normalsize\textcolor{um6blue}{Exploration clinique, modélisation supervisée en classes fortement déséquilibrées et déploiement interactif sous Streamlit}}
+        \end{tcolorbox}
+
+        \vspace{0.8cm}
+        \begin{minipage}{0.94\textwidth}
+            \begin{tcolorbox}[
+                colback=white,
+                colframe=bordergray,
+                boxrule=0.9pt,
+                arc=4pt,
+                top=9pt,bottom=9pt,left=12pt,right=12pt
+            ]
+                \textbf{\textcolor{um6blue}{Groupe de travail -- Sujet : Accident Vasculaire Cérébral (\textit{Stroke})}}\\[0.25cm]
+                \begin{tabular}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}
+                    $\bullet$ \textbf{Anass Ait Bassou} & $\bullet$ \textbf{Othmane Benghniya} \\[0.18cm]
+                    $\bullet$ \textbf{Aya Abrihmati} & $\bullet$ \textbf{Saad Elidrissi El Hassan} \\
+                \end{tabular}
+            \end{tcolorbox}
+        \end{minipage}
+
+        \vspace{0.5cm}
+        \begin{minipage}{0.94\textwidth}
+            \begin{tcolorbox}[
+                colback=um6green!5!white,
+                colframe=um6green,
+                boxrule=0.9pt,
+                arc=4pt,
+                top=8pt,bottom=8pt,left=12pt,right=12pt
+            ]
+                \small
+                \textbf{\textcolor{um6green}{Dépôt GitHub du code source, du modèle sauvegardé et de l'application :}}\\[0.15cm]
+                \url{https://github.com/Mephystt22/prediction-avc-um6ss}\\
+                {\footnotesize\itshape (Contient \texttt{analyse\_et\_entrainement.py}, \texttt{app.py}, \texttt{models/modele\_avc.joblib}, \texttt{requirements.txt} et \texttt{README.md})}
+            \end{tcolorbox}
+        \end{minipage}
+
+        \vfill
+        \small
+        \begin{tabular}{@{}rp{10.5cm}@{}}
+            \textbf{Technologies :} & Python 3, \texttt{pandas}, \texttt{scikit-learn}, \texttt{matplotlib}, \texttt{seaborn}, \texttt{Streamlit}, \texttt{joblib} \\
+            \textbf{Date de remise :} & Lundi 21 décembre 2026 \\
+            \textbf{Date de soutenance :} & Mardi 22 décembre 2026 \\
+            \textbf{Année universitaire :} & 2026 -- 2027 \\
+        \end{tabular}
+    \end{center}
+\end{titlepage}
+
+% ----------------------------------------------------------------------------
+% PAGE 2 : RÉSUMÉ EXÉCUTIF ET SOMMAIRE
+% ----------------------------------------------------------------------------
+\setcounter{page}{2}
+
+\begin{encadrecle}{Résumé exécutif}
+\small
+L'Accident Vasculaire Cérébral (AVC) représente l'une des premières causes mondiales de mortalité et de handicap neurologique acquis chez l'adulte. Ce projet conçoit, de bout en bout, une chaîne complète d'apprentissage automatique supervisé dédiée au \textbf{repérage précoce des patients présentant un profil à risque d'AVC}, à partir du jeu de données clinique de référence \textit{Stroke Prediction Dataset} ($5\,110$ patients décrits par $10$ variables explicatives et la cible binaire \texttt{stroke}).
+
+L'analyse exploratoire met en lumière deux défis majeurs caractéristiques des données de santé réelles : un \textbf{déséquilibre prononcé des classes} (seulement $249$ cas d'AVC, soit $4{,}87\,\%$ de positifs contre $95{,}13\,\%$ de négatifs) et la présence d'anomalies de qualité ($201$ valeurs manquantes sur l'indice de masse corporelle \texttt{bmi}, $1\,544$ statuts tabagiques non renseignés \texttt{"Unknown"} et distributions asymétriques à valeurs extrêmes sur la glycémie et l'IMC). Afin d'éliminer tout risque de \textbf{fuite de données (\textit{data leakage})}, la cohorte est d'abord séparée de façon stratifiée ($80\,\%$ apprentissage / $20\,\%$ test) avant d'encapsuler l'imputation par la médiane, l'encodage disjonctif complet (\texttt{OneHotEncoder}) et la standardisation (\texttt{StandardScaler}) au sein d'un \texttt{Pipeline} \texttt{scikit-learn}.
+
+Cinq algorithmes supervisés (Arbre de Décision, Forêt Aléatoire, SVM, Régression Logistique et KNN) ont été optimisés par validation croisée stratifiée à $5$ plis (\texttt{GridSearchCV}). Les expériences démontrent l'inefficacité d'un apprentissage naïf non pondéré (rappel nul pour le SVM et la Forêt Aléatoire, et exactitude trompeuse de $93{,}44\,\%$ pour un rappel de seulement $4{,}00\,\%$ avec KNN). L'introduction d'une pondération inversement proportionnelle aux effectifs (\texttt{class\_weight="balanced"}) permet d'atteindre d'excellentes performances de dépistage : la \textbf{Régression Logistique régularisée ($C=0{,}05$)} est retenue pour l'intégration finale, combinant un \textbf{rappel (sensibilité) de $80{,}00\,\%$}, la \textbf{meilleure aire sous la courbe ROC ($\text{AUC} = 0{,}8419$)}, une spécificité de $74{,}28\,\%$, des probabilités postérieures calibrées et une transparence clinique totale. Le pipeline complet sauvegardé avec \texttt{joblib} est finalement déployé dans une \textbf{application graphique interactive Streamlit}.
+\end{encadrecle}
+
+\vspace{0.15cm}
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+\newpage
+
+% ============================================================================
+% SECTION 1 : INTRODUCTION GÉNÉRALE ET ARCHITECTURE
+% ============================================================================
+\section{Introduction générale et cadrage clinique}
+
+\subsection{Problématique médicale de l'Accident Vasculaire Cérébral}
+L'Accident Vasculaire Cérébral (AVC), communément appelé « attaque cérébrale », survient lors d'une interruption brutale de la circulation sanguine intracrânienne, soit par occlusion thrombotique ou embolique d'une artère cérébrale (\textit{AVC ischémique}, environ $80$ à $85\,\%$ des cas), soit par rupture vasculaire (\textit{AVC hémorragique}). Chaque minute d'ischémie cérébrale entraîne la destruction irréversible de près de deux millions de neurones, faisant de la prévention primaire et du dépistage des sujets à haut risque un pilier majeur des politiques de santé publique.
+
+Sur le plan épidémiologique, le risque neurovasculaire résulte de l'interaction entre des facteurs non modifiables (âge avancé, prédisposition génétique, sexe) et des facteurs cardiométaboliques ou comportementaux modifiables : hypertension artérielle chronique, cardiopathies emboligènes (fibrillation auriculaire, coronaropathies), diabète sucré (reflété par l'hyperglycémie chronique), obésité et tabagisme actif ou ancien. L'informatique décisionnelle et l'apprentissage automatique supervisé offrent aujourd'hui la capacité de combiner simultanément ces indicateurs hétérogènes afin d'attribuer à chaque patient un score probabiliste de risque.
+
+\subsection{Positionnement éthique : aide au dépistage vs diagnostic médical}
+Il convient d'établir dès l'introduction une distinction fondamentale en santé digitale :
+\begin{itemize}
+    \item Un \textbf{outil de diagnostic} vise à confirmer avec certitude la présence d'une pathologie aiguë (par exemple via l'analyse d'une IRM cérébrale de diffusion ou d'un angioscanner).
+    \item Un \textbf{outil de triage ou d'aide au dépistage préventif}, tel que celui développé dans ce mini-projet, exploite des données cliniques de routine peu coûteuses (âge, tension, glycémie, IMC, mode de vie) pour identifier en amont les profils vulnérables devant bénéficier d'un suivi médical approfondi.
+\end{itemize}
+Cette finalité de dépistage dicte directement nos choix algorithmiques : manquer un patient réellement à risque (\textbf{faux négatif}) l'expose à une absence de prévention aux conséquences potentiellement fatales, tandis qu'alerter par excès de prudence un sujet sain (\textbf{faux positif}) conduit simplement à une consultation de contrôle rassurante.
+
+\subsection{Architecture de bout en bout de la solution proposée}
+Conformément au cahier des charges, notre démarche s'articule en trois briques logicielles complémentaires résumées à la Figure~\ref{fig:architecture_globale} :
+\begin{enumerate}
+    \item \textbf{Partie 1 (Exploration et prétraitement)} : audit statistique et visuel du jeu de données brut, traitement rigoureux des anomalies et construction d'un \texttt{ColumnTransformer} ajusté uniquement après séparation stratifiée $80/20$.
+    \item \textbf{Partie 2 (Modélisation et sélection)} : entraînement, réglage par \texttt{GridSearchCV} ($5$ plis) et comparaison multicritère de cinq familles d'algorithmes supervisés, suivis de la sérialisation du meilleur pipeline avec \texttt{joblib.dump}.
+    \item \textbf{Partie 3 (Application interactive Streamlit)} : interface graphique ergonomique en français permettant l'importation de tout fichier CSV médical, l'évaluation visuelle des performances et la prédiction individuelle par voyant lumineux rouge ou vert.
+\end{enumerate}
+
+\begin{figure}[!htb]
+    \centering
+    \resizebox{0.98\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=0.55cm and 0.45cm,
+        box/.style={
+            rectangle, rounded corners=4pt, draw=um6blue, line width=0.9pt,
+            fill=softgray, text width=2.55cm, minimum height=1.35cm,
+            align=center, font=\footnotesize\bfseries
+        },
+        sublabel/.style={font=\scriptsize\itshape\color{darkslate}, align=center},
+        arrow/.style={-{Stealth[length=2.4mm]}, line width=1.0pt, color=um6blue}
+    ]
+        \node[box] (csv) {1. Données CSV\\\normalfont\scriptsize 5\,110 patients\\12 colonnes};
+        \node[box, right=of csv] (split) {2. Split Stratifié\\\normalfont\scriptsize Train 80\% (4\,088)\\Test 20\% (1\,022)};
+        \node[box, right=of split] (prep) {3. Prétraitement\\\normalfont\scriptsize Médiane + Scaler\\Mode + One-Hot};
+        \node[box, right=of prep] (train) {4. GridSearchCV\\\normalfont\scriptsize 5 algorithmes\\Validation 5 plis};
+        \node[box, right=of train, fill=um6green!10!white, draw=um6green] (app) {5. App Streamlit\\\normalfont\scriptsize \texttt{joblib.load}\\Voyant Rouge / Vert};
+
+        \draw[arrow] (csv) -- (split);
+        \draw[arrow] (split) -- (prep);
+        \draw[arrow] (prep) -- (train);
+        \draw[arrow] (train) -- (app);
+
+        \node[sublabel, below=0.15cm of csv] {Partie 1 (1.1--1.3)};
+        \node[sublabel, below=0.15cm of split] {Partie 1 (1.5)};
+        \node[sublabel, below=0.15cm of prep] {Partie 1 (1.4)};
+        \node[sublabel, below=0.15cm of train] {Partie 2 (2.1--2.5)};
+        \node[sublabel, below=0.15cm of app] {Partie 3 (3.1--3.5)};
+    \end{tikzpicture}%
+    }
+    \caption{Architecture méthodologique de bout en bout garantissant l'absence de fuite de données entre l'exploration, l'entraînement supervisé et l'application d'aide à la décision.}
+    \label{fig:architecture_globale}
+\end{figure}
+
+% ============================================================================
+% SECTION 2 : PARTIE 1 - EXPLORATION ET PRÉTRAITEMENT DES DONNÉES
+% ============================================================================
+\section{Partie 1 -- Exploration et prétraitement des données}
+
+\subsection{Présentation générale du jeu de données (Question 1.1)}
+Le jeu de données retenu par notre groupe est le \textbf{\textit{Stroke Prediction Dataset}} (\texttt{healthcare-dataset-stroke-data.csv}), initialement constitué à partir de dossiers électroniques patients dans le cadre du programme d'analyse clinique \textit{McKinsey Healthcare Analytics} et diffusé en accès ouvert sur la plateforme scientifique Kaggle par \textit{fedesoriano}.
+
+Ce fichier tabulaire regroupe \textbf{$5\,110$ observations (lignes)} correspondant chacune à un patient distinct, décrites par \textbf{$12$ colonnes} :
+\begin{itemize}
+    \item \textbf{$1$ variable d'identification technique} (\texttt{id}), sans valeur explicative médicale ;
+    \item \textbf{$10$ variables explicatives cliniques et socio-démographiques} ($3$ variables numériques continues et $7$ variables qualitatives catégorielles ou binaires) ;
+    \item \textbf{$1$ variable cible binaire} (\texttt{stroke}), indiquant la survenue d'un accident vasculaire cérébral.
+\end{itemize}
+
+Conformément aux consignes convenues, les noms techniques des colonnes sont conservés en anglais afin d'assurer une compatibilité directe avec le fichier CSV original, tandis que l'ensemble de l'analyse, des visualisations et de l'interface utilisateur est intégralement rédigé en français. Le Tableau~\ref{tab:dictionnaire_variables} détaille la signification médicale, le type statistique et le domaine de valeurs de chacune des douze colonnes.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Dictionnaire complet des variables du jeu de données \texttt{healthcare-dataset-stroke-data.csv} ($5\,110 \times 12$).}
+    \label{tab:dictionnaire_variables}
+    \resizebox{\textwidth}{!}{%
+    \rowcolors{2}{softgray}{white}
+    \begin{tabular}{@{}llp{6.0cm}p{5.2cm}@{}}
+        \toprule
+        \textbf{Variable} & \textbf{Type statistique} & \textbf{Signification clinique / métier} & \textbf{Plage ou modalités observées} \\
+        \midrule
+        \texttt{id} & Identifiant (entier) & Numéro d'identification anonyme unique du dossier patient (à exclure) & $67$ à $72\,940$ ($5\,110$ valeurs uniques) \\
+        \texttt{gender} & Catégorielle nominale & Sexe biologique déclaré du patient & \texttt{Female} ($2\,994$), \texttt{Male} ($2\,115$), \texttt{Other} ($1$) \\
+        \texttt{age} & Numérique continue & Âge du patient exprimé en années (décimal pour les nourrissons) & $[0{,}08\text{ an} \,;\, 82{,}0\text{ ans}]$, médiane $= 45{,}0$ \\
+        \texttt{hypertension} & Catégorielle binaire & Diagnostic connu d'hypertension artérielle chronique & \texttt{0} = Non ($4\,612$), \texttt{1} = Oui ($498$) \\
+        \texttt{heart\_disease} & Catégorielle binaire & Antécédent avéré de pathologie cardiaque (coronaropathie, FA\dots) & \texttt{0} = Non ($4\,834$), \texttt{1} = Oui ($276$) \\
+        \texttt{ever\_married} & Catégorielle binaire & Indique si le patient a déjà été marié au cours de sa vie & \texttt{Yes} ($3\,353$), \texttt{No} ($1\,757$) \\
+        \texttt{work\_type} & Catégorielle nominale & Statut professionnel ou catégorie d'activité du patient & \texttt{Private} ($2\,925$), \texttt{Self-employed} ($819$), \texttt{children} ($687$), \texttt{Govt\_job} ($657$), \texttt{Never\_worked} ($22$) \\
+        \texttt{Residence\_type} & Catégorielle binaire & Type d'environnement géographique du domicile & \texttt{Urban} ($2\,596$), \texttt{Rural} ($2\,514$) \\
+        \texttt{avg\_glucose\_level} & Numérique continue & Taux moyen de glucose sanguin (glycémie moyenne en mg/dL) & $[55{,}12 \,;\, 271{,}74]$ mg/dL, médiane $= 91{,}88$ \\
+        \texttt{bmi} & Numérique continue & Indice de Masse Corporelle ($\text{poids}/\text{taille}^2$ en $\text{kg/m}^2$) & $[10{,}3 \,;\, 97{,}6]$ $\text{kg/m}^2$, $201$ manquants (\texttt{N/A}) \\
+        \texttt{smoking\_status} & Catégorielle nominale & Habitudes tabagiques déclarées du patient & \texttt{never smoked} ($1\,892$), \texttt{Unknown} ($1\,544$), \texttt{formerly smoked} ($885$), \texttt{smokes} ($789$) \\
+        \texttt{stroke} \textbf{(Cible)} & \textbf{Binaire (0 / 1)} & \textbf{Survenue d'un AVC ($1$ = Positif, $0$ = Négatif)} & \texttt{0} : $4\,861$ ($95{,}13\,\%$), \texttt{1} : $249$ ($4{,}87\,\%$) \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+\textbf{Remarque méthodologique sur \texttt{hypertension} et \texttt{heart\_disease} :} bien que codées sous forme d'entiers \texttt{0} et \texttt{1} dans le fichier CSV, ces deux colonnes traduisent la présence ou l'absence d'un diagnostic médical et non une grandeur quantitative mesurable. Sur le plan statistique comme dans le formulaire de l'application (Question~3.3), elles sont donc logiquement rattachées aux \textbf{variables qualitatives binaires}.
+
+\subsection{Étude de la variable cible et choix des métriques d'évaluation (Question 1.2)}
+L'examen de la colonne cible \texttt{stroke}, illustré à la Figure~\ref{fig:distribution_cible}, révèle une répartition extrêmement asymétrique entre les deux classes :
+\begin{itemize}
+    \item \textbf{Classe négative (\texttt{stroke = 0}, absence d'AVC)} : $4\,861$ patients, soit \textbf{$95{,}13\,\%$} de l'échantillon ;
+    \item \textbf{Classe positive (\texttt{stroke = 1}, antécédent d'AVC)} : $249$ patients, soit \textbf{$4{,}87\,\%$} de l'échantillon.
+\end{itemize}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.80\textwidth]{figures/fig1_distribution_cible.png}
+    \caption{Répartition des effectifs et proportion relative de la variable cible \texttt{stroke}. Le ratio de déséquilibre atteint $4\,861 / 249 \approx 19{,}52$ patients sains pour un seul cas d'AVC.}
+    \label{fig:distribution_cible}
+\end{figure}
+
+\subsubsection{Le paradoxe de l'exactitude (\textit{Accuracy Paradox})}
+Les classes ne sont donc \textbf{absolument pas équilibrées}. Ce déséquilibre sévère ($< 5\,\%$ de positifs), typique des cohortes épidémiologiques en population générale, a une conséquence majeure sur l'évaluation des algorithmes : \textbf{l'exactitude globale (\textit{accuracy}) devient une métrique biaisée et dangereusement trompeuse}.
+
+En effet, considérons un classifieur trivial (dit « majoritaire ») qui prédirait systématiquement \texttt{stroke = 0} quel que soit le dossier médical présenté. Son exactitude vaudrait :
+\[
+\text{Exactitude}_{\text{naïve}} = \frac{VP + VN}{N} = \frac{0 + 4\,861}{5\,110} = 95{,}13\,\%
+\]
+Un tel score de $95{,}13\,\%$ donnerait l'illusion d'un modèle quasi parfait alors même que sa capacité clinique à détecter un patient victime d'AVC est strictement nulle ($0\,\%$ des malades repérés).
+
+\subsubsection{Métriques cliniques adaptées au dépistage médical}
+À partir de la matrice de confusion distinguant les Vrais Positifs ($VP$), Faux Négatifs ($FN$), Faux Positifs ($FP$) et Vrais Négatifs ($VN$), il est indispensable d'évaluer conjointement cinq indicateurs complémentaires :
+\begin{enumerate}
+    \item \textbf{Le Rappel ou Sensibilité (\textit{Recall / Sensitivity})} : proportion de malades réels correctement identifiés par le modèle ($\text{Rappel} = \frac{VP}{VP + FN}$). C'est la métrique reine en dépistage médical pour minimiser les faux négatifs.
+    \item \textbf{La Spécificité (\textit{Specificity})} : proportion de patients sains correctement rassurés ($\text{Spécificité} = \frac{VN}{VN + FP}$), garantissant que le modèle ne déclenche pas une alerte rouge systématique.
+    \item \textbf{La Précision ou Valeur Prédictive Positive (\textit{Precision / VPP})} : probabilité qu'une alerte positive corresponde effectivement à un cas d'AVC dans la cohorte ($\text{Précision} = \frac{VP}{VP + FP}$).
+    \item \textbf{Le score $F_1$ de la classe positive} : moyenne harmonique pénalisant fortement tout déséquilibre extrême entre précision et rappel, retenue comme critère d'optimisation lors de la validation croisée :
+    \[
+    F_1 = 2 \times \frac{\text{Précision} \times \text{Rappel}}{\text{Précision} + \text{Rappel}} = \frac{2\,VP}{2\,VP + FP + FN}
+    \]
+    \item \textbf{La courbe ROC et son aire sous la courbe (AUC-ROC)} : mesure invariante au seuil de décision quantifiant la probabilité qu'un patient ayant subi un AVC reçoive un score de risque supérieur à celui d'un patient indemne ($\text{AUC} \in [0{,}5 \,;\, 1{,}0]$).
+\end{enumerate}
+
+\subsection{Recherche des problèmes de qualité et exploration visuelle (Question 1.3)}
+Un audit exhaustif de la qualité des données a été exécuté par le script \texttt{analyse\_et\_entrainement.py}. Le bilan quantitatif des anomalies recensées est synthétisé à la Figure~\ref{fig:bilan_qualite} et au Tableau~\ref{tab:stats_numeriques}.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figures/fig2_valeurs_manquantes.png}
+    \caption{Recensement global des problèmes de qualité dans le jeu de données brut : valeurs manquantes explicites, valeurs manquantes implicites, valeurs extrêmes au sens de l'écart interquartile (IQR) et modalités isolées.}
+    \label{fig:bilan_qualite}
+\end{figure}
+
+\subsubsection{Analyse détaillée des cinq catégories d'anomalies inspectées}
+\begin{enumerate}
+    \item \textbf{Valeurs manquantes explicites (\texttt{NaN}) :} dans le fichier CSV brut, la colonne \texttt{bmi} comporte \textbf{$201$ chaînes \texttt{"N/A"}}, soit $3{,}93\,\%$ de l'effectif total. Détail clinique notable : parmi les $249$ patients ayant subi un AVC, $40$ ont un IMC manquant ($16{,}06\,\%$), ce qui prouve que supprimer purement et simplement ces $201$ lignes amputerait de $16\,\%$ nos précieux exemples positifs ! Les $11$ autres colonnes ne présentent aucune valeur \texttt{NaN}.
+    \item \textbf{Valeurs manquantes déguisées ou implicites :}
+    \begin{itemize}
+        \item L'inspection des bornes physiologiques confirme l'\textbf{absence totale de zéros impossibles ou de valeurs négatives} ($\le 0$) sur \texttt{age} ($\min = 0{,}08$ an, correspondant à un nourrisson d'un mois), \texttt{avg\_glucose\_level} ($\min = 55{,}12$ mg/dL) et \texttt{bmi} ($\min = 10{,}3$ $\text{kg/m}^2$).
+        \item En revanche, la variable \texttt{smoking\_status} renferme \textbf{$1\,544$ occurrences de la modalité \texttt{"Unknown"}} ($30{,}22\,\%$ de la base). Le croisement avec l'âge révèle que $618$ de ces cas concernent des enfants de moins de $15$ ans (pour lesquels la question du tabagisme n'est pas posée en consultation pédiatrique), le reste traduisant une information non collectée dans le dossier médical.
+    \end{itemize}
+    \item \textbf{Doublons :} la vérification par \texttt{df.duplicated()} et \texttt{df["id"].duplicated()} atteste de \textbf{$0$ ligne dupliquée} et \textbf{$0$ identifiant patient répété}.
+    \item \textbf{Incohérences de format et modalités rares :} la chaîne \texttt{"N/A"} présente dans \texttt{bmi} forcerait le type \texttt{object} si elle n'était pas interceptée dès la lecture CSV (\texttt{na\_values}). Par ailleurs, la variable \texttt{gender} comporte une modalité ultra-minoritaire \texttt{"Other"} représentée par \textbf{un seul individu} (\texttt{id = 56156}, $26$ ans, \texttt{stroke = 0}), susceptible de n'apparaître que dans le jeu de test lors d'un découpage aléatoire.
+    \item \textbf{Valeurs extrêmes et distributions asymétriques :} résumées au Tableau~\ref{tab:stats_numeriques} et illustrées aux Figures~\ref{fig:distributions_num} et~\ref{fig:boxplots_num}.
+\end{enumerate}
+
+\begin{table}[!htb]
+    \centering
+    \caption{Statistiques descriptives des variables quantitatives et détection des valeurs extrêmes selon le critère de Tukey ($Q_3 + 1{,}5 \times \text{IQR}$).}
+    \label{tab:stats_numeriques}
+    \resizebox{0.96\textwidth}{!}{%
+    \rowcolors{2}{softgray}{white}
+    \begin{tabular}{@{}lrrrrrrrrr@{}}
+        \toprule
+        \textbf{Variable} & \textbf{Moy.} & \textbf{Éc.-type} & \textbf{Min} & \textbf{$Q_1$} & \textbf{Médiane} & \textbf{$Q_3$} & \textbf{Max} & \textbf{Seuil IQR} & \textbf{Outliers} \\
+        \midrule
+        \texttt{age} (ans) & $43{,}23$ & $22{,}61$ & $0{,}08$ & $25{,}00$ & $45{,}00$ & $61{,}00$ & $82{,}00$ & $115{,}00$ & $0$ \\
+        \texttt{avg\_glucose\_level} (mg/dL) & $106{,}15$ & $45{,}28$ & $55{,}12$ & $77{,}25$ & $91{,}88$ & $114{,}09$ & $271{,}74$ & $169{,}36$ & $627$ \\
+        \texttt{bmi} ($\text{kg/m}^2$) & $28{,}89$ & $7{,}85$ & $10{,}30$ & $23{,}50$ & $28{,}10$ & $33{,}10$ & $97{,}60$ & $47{,}50$ & $110$ \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig3_distributions_numeriques.png}
+    \caption{Histogrammes et estimations par noyau de la densité (KDE) des trois variables quantitatives conditionnellement à la cible \texttt{stroke}.}
+    \label{fig:distributions_num}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/fig4_boites_a_moustaches.png}
+    \caption{Boîtes à moustaches (\textit{boxplots}) comparant la dispersion et les valeurs extrêmes entre patients indemnes (\texttt{0}) et patients ayant présenté un AVC (\texttt{1}).}
+    \label{fig:boxplots_num}
+\end{figure}
+
+L'analyse conjointe des Figures~\ref{fig:distributions_num} et~\ref{fig:boxplots_num} livre trois enseignements cliniques fondamentaux :
+\begin{itemize}
+    \item \textbf{L'âge est le facteur discriminant majeur :} alors que la médiane d'âge des patients sans AVC est de $43$ ans, celle des patients victimes d'AVC s'élève à \textbf{$71$ ans}, avec une concentration massive des cas au-delà de $55$ ans.
+    \item \textbf{Bimodalité clinique de la glycémie moyenne :} la distribution de \texttt{avg\_glucose\_level} présente un second mode prononcé entre $180$ et $250$ mg/dL, nettement sur-représenté chez les patients AVC. Les $627$ points dépassant le seuil statistique IQR ($169{,}36$ mg/dL) ne sont donc \textbf{nullement des erreurs de mesure}, mais la signature biologique du \textbf{diabète non équilibré}, facteur de risque vasculaire majeur qu'il serait catastrophique de supprimer !
+    \item \textbf{Asymétrie droite de l'IMC :} \texttt{bmi} affiche une queue de distribution étirée vers la droite ($110$ valeurs $> 47{,}5$ $\text{kg/m}^2$, culminant à $97{,}6$ $\text{kg/m}^2$). Cette asymétrie tire la moyenne arithmétique vers le haut ($28{,}89$) par rapport à la médiane ($28{,}10$).
+\end{itemize}
+
+\subsubsection{Analyse bivariée des variables catégorielles et des corrélations}
+La Figure~\ref{fig:taux_categoriels} compare la prévalence observée de l'AVC selon les modalités des six principaux facteurs qualitatifs, tandis que la Figure~\ref{fig:correlation} expose la matrice de corrélation linéaire de Pearson. On observe que la présence d'une \textbf{cardiopathie} multiplie par quatre la prévalence d'AVC ($17{,}0\,\%$ contre $4{,}2\,\%$), tout comme l'\textbf{hypertension artérielle} ($13{,}3\,\%$ contre $4{,}0\,\%$). Les taux élevés observés chez les travailleurs indépendants (\texttt{Self-employed}, $7{,}9\,\%$), les anciens fumeurs ($7{,}9\,\%$) et les personnes mariées ($6{,}6\,\%$) s'expliquent en partie par un effet de confusion lié à l'âge, confirmé sur la Figure~\ref{fig:correlation} par la forte corrélation positive entre \texttt{age} et \texttt{ever\_married} ($r = 0{,}68$). À l'inverse, aucune colinéarité redondante critique ($|r| > 0{,}85$) n'est détectée entre les prédicteurs.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/fig5_variables_categorielles.png}
+    \caption{Prévalence de l'AVC ($\%$) par modalité pour les facteurs cliniques et socio-démographiques, comparée à la prévalence moyenne de la cohorte ($4{,}87\,\%$, ligne pointillée rouge).}
+    \label{fig:taux_categoriels}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.58\textwidth]{figures/fig6_matrice_correlation.png}
+    \caption{Matrice de corrélation de Pearson entre les variables numériques, les indicateurs binaires et la cible \texttt{stroke}. L'âge ($r=0{,}25$), les cardiopathies ($r=0{,}13$), la glycémie ($r=0{,}13$) et l'hypertension ($r=0{,}13$) présentent les liaisons linéaires directes les plus marquées avec l'AVC.}
+    \label{fig:correlation}
+\end{figure}
+
+\subsection{Traitements proposés et justifications méthodologiques (Question 1.4)}
+Chaque anomalie identifiée à la section précédente fait l'objet d'une décision de prétraitement formellement justifiée dans le Tableau~\ref{tab:traitements_justifies}.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Synthèse des traitements appliqués à chaque problème de qualité et justifications statistiques.}
+    \label{tab:traitements_justifies}
+    \resizebox{\textwidth}{!}{%
+    \rowcolors{2}{softgray}{white}
+    \begin{tabular}{@{}p{3.8cm}p{4.6cm}p{8.2cm}@{}}
+        \toprule
+        \textbf{Problème / Variable} & \textbf{Traitement retenu} & \textbf{Justification statistique et clinique} \\
+        \midrule
+        Colonne identifiant \texttt{id} & \textbf{Suppression} de la colonne avant modélisation & Numéro administratif arbitraire sans lien causal avec l'AVC ; sa conservation induirait du bruit et un risque de surapprentissage (mémorisation par les arbres). \\
+        Manquants explicites sur \texttt{bmi} ($201$ \texttt{NaN}, $3{,}93\,\%$) & \textbf{Imputation par la médiane} (\texttt{SimpleImputer} \texttt{median}) & La suppression ferait perdre $40$ cas d'AVC ($16\,\%$ des positifs). La \textbf{médiane} est préférée à la moyenne car elle est robuste à l'asymétrie droite et aux $110$ valeurs extrêmes ($> 47{,}5$ $\text{kg/m}^2$) de l'IMC. \\
+        Statut tabagique \texttt{"Unknown"} ($1\,544$ lignes, $30{,}22\,\%$) & \textbf{Conservation comme modalité propre} (+ imputation par le mode) & Supprimer $30\,\%$ de la base est inacceptable, et imputer par le mode (\texttt{"never smoked"}) fausserait massivement la réalité. L'absence d'information étant elle-même informative (liée notamment à l'âge pédiatrique), l'encodage en catégorie dédiée préserve l'intégrité statistique. \\
+        Valeurs élevées de glycémie ($> 169$ mg/dL) et d'IMC & \textbf{Conservation intégrale} sans écrêtage + standardisation & En médecine, l'hyperglycémie sévère et l'obésité morbide constituent précisément les signaux pathologiques recherchés pour prédire l'AVC. \\
+        Variables catégorielles et modalité rare (\texttt{gender="Other"}) & \textbf{Encodage disjonctif complet} (\texttt{OneHotEncoder}, \texttt{ignore}) & Évite d'introduire une relation d'ordre artificielle entre catégories nominales (\texttt{work\_type}, \texttt{smoking\_status}). L'option \texttt{handle\_unknown="ignore"} protège le pipeline si une modalité rare n'apparaît qu'en test ou en production. \\
+        Hétérogénéité d'échelle des variables numériques & \textbf{Standardisation centrée-réduite} (\texttt{StandardScaler} : $z = \frac{x - \mu}{\sigma}$) & \textbf{Indispensable pour le SVM, KNN et la Régression Logistique régularisée} : sans mise à l'échelle, \texttt{avg\_glucose\_level} ($[55\,;\,272]$) écraserait la métrique euclidienne et la pénalisation $L_2$ face aux indicatrices binaires $[0\,;\,1]$. \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+\subsection{Découpage stratifié et prévention de la fuite de données via \texttt{Pipeline} (Question 1.5)}
+
+\subsubsection{Pourquoi séparer les données AVANT d'ajuster les traitements ?}
+La \textbf{fuite de données (\textit{data leakage})} survient lorsque des informations statistiques issues du jeu de test (censé représenter de futurs patients totalement inconnus) contaminent la phase d'apprentissage. Si l'on calculait la médiane d'imputation de \texttt{bmi}, la moyenne $\mu$ et l'écart-type $\sigma$ du \texttt{StandardScaler}, ou le dictionnaire des modalités du \texttt{OneHotEncoder} sur la totalité des $5\,110$ lignes avant découpage :
+\begin{enumerate}
+    \item les paramètres de transformation intégreraient la distribution du jeu de test, produisant une estimation artificiellement optimiste de la capacité de généralisation ;
+    \item plus subtil encore, lors de la validation croisée à $5$ plis sur le jeu d'apprentissage (Partie~2), chaque pli de validation doit lui aussi être transformé uniquement avec les statistiques calculées sur les $4$ autres plis d'entraînement !
+\end{enumerate}
+
+\subsubsection{Protocole de séparation stratifiée et architecture \texttt{ColumnTransformer}}
+Nous séparons d'abord la cohorte en \textbf{$80\,\%$ d'apprentissage ($4\,088$ patients)} et \textbf{$20\,\%$ de test ($1\,022$ patients)} en imposant l'argument \texttt{stratify=y} (\texttt{random\_state=42}). Compte tenu de la rareté de la classe positive ($4{,}87\,\%$), la stratification est cruciale pour garantir exactement la même prévalence d'AVC dans l'apprentissage ($199 / 4\,088 = 4{,}87\,\%$) et dans le test ($50 / 1\,022 = 4{,}89\,\%$).
+
+L'extrait de code ci-dessous illustre l'encapsulation conjointe du prétraitement et de l'estimateur dans un objet \texttt{Pipeline} de \texttt{scikit-learn}, garantissant que \texttt{.fit()} n'apprend les médianes, moyennes et écarts-types que sur \texttt{X\_train} (et sur chaque sous-pli d'entraînement lors du \texttt{GridSearchCV}) :
+
+\begin{lstlisting}[style=pythonstyle, caption={Construction du préprocesseur sans fuite de données (extrait de \texttt{analyse\_et\_entrainement.py}).}]
+# 1. Séparation stratifiée 80 / 20 AVANT tout calcul statistique
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.20, stratify=y, random_state=42
+)
+
+# 2. Sous-pipelines dédiés par nature de variable
+pipeline_numerique = Pipeline(steps=[
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler", StandardScaler()),
+])
+pipeline_categoriel = Pipeline(steps=[
+    ("imputer", SimpleImputer(strategy="most_frequent")),
+    ("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
+])
+
+# 3. Assemblage dans un ColumnTransformer intégré au Pipeline final
+preprocesseur = ColumnTransformer(transformers=[
+    ("num", pipeline_numerique, ["age", "avg_glucose_level", "bmi"]),
+    ("cat", pipeline_categoriel, ["gender", "hypertension", "heart_disease",
+                                  "ever_married", "work_type",
+                                  "Residence_type", "smoking_status"]),
+])
+pipeline_complet = Pipeline(steps=[
+    ("preprocesseur", preprocesseur),
+    ("modele", classifieur),
+])
+\end{lstlisting}
+
+% ============================================================================
+% SECTION 3 : PARTIE 2 - ENTRAÎNEMENT, COMPARAISON ET CHOIX DU MODÈLE
+% ============================================================================
+\section{Partie 2 -- Entraînement, comparaison et choix du modèle}
+
+\subsection{Présentation des algorithmes supervisés évalués (Question 2.1)}
+Le cahier des charges exige d'entraîner au moins trois algorithmes, dont au moins deux parmi l'Arbre de Décision, la Forêt Aléatoire et le SVM. Afin d'offrir un panorama méthodologique complet couvrant les approches symboliques, ensemblistes, géométriques, linéaires probabilistes et à base d'instances, nous avons entraîné et comparé \textbf{cinq algorithmes} :
+
+\begin{enumerate}
+    \item \textbf{Arbre de Décision (\texttt{DecisionTreeClassifier})} : partitionne récursivement l'espace des variables cliniques en sélectionnant à chaque nœud la coupure minimisant l'impureté de Gini. Très lisible médicalement, mais sensible à la variance (surapprentissage) si sa profondeur n'est pas contrôlée.
+    \item \textbf{Forêt Aléatoire (\texttt{RandomForestClassifier})} : méthode ensembliste de \textit{bagging} agrégeant les prédictions de centaines d'arbres décorrélés construits sur des échantillons bootstrap et des sous-ensembles aléatoires d'attributs, réduisant drastiquement la variance.
+    \item \textbf{Machine à Vecteurs de Support (\texttt{SVC})} : recherche l'hyperplan à marge maximale séparant les classes (directement dans l'espace standardisé avec un noyau linéaire, ou dans un espace de Hilbert de dimension infinie avec le noyau gaussien RBF), tout en tolérant des erreurs contrôlées par le paramètre de pénalisation $C$.
+    \item \textbf{Régression Logistique (\texttt{LogisticRegression})} : modélise directement la probabilité postérieure $P(Y=1 \mid X=x) = \sigma(w^\top x + b)$ via la fonction sigmoïde $\sigma(z) = (1 + e^{-z})^{-1}$ sous régularisation $L_2$ inversement contrôlée par $C$. Référence historique en biostatistique pour sa calibration probabiliste et l'interprétation directe de ses coefficients en rapports de cotes (\textit{odds ratios}).
+    \item \textbf{K Plus Proches Voisins (\texttt{KNeighborsClassifier})} : algorithme non paramétrique classant un nouveau patient par vote (éventuellement pondéré par l'inverse de la distance euclidienne) de ses $k$ voisins les plus proches dans l'espace standardisé.
+\end{enumerate}
+
+\subsubsection{Traitement algorithmique du déséquilibre (\texttt{class\_weight="balanced"})}
+Sur un jeu de données comportant $95{,}13\,\%$ de négatifs, la minimisation standard du risque empirique non pondéré pousse les algorithmes à ignorer la classe minoritaire. Pour corriger ce biais sans dupliquer artificiellement de patients, nous activons pour les quatre algorithmes qui le supportent (Arbre, Forêt, SVM, Régression Logistique) la pondération automatique des coûts d'erreur :
+\[
+w_c = \frac{N_{\text{train}}}{2 \times N_{c,\text{train}}} \quad \Longrightarrow \quad w_0 = \frac{4\,088}{2 \times 3\,889} \approx 0{,}526 \quad \text{et} \quad w_1 = \frac{4\,088}{2 \times 199} \approx 10{,}271
+\]
+Chaque faux négatif commis sur un patient victime d'AVC est ainsi pénalisé environ \textbf{$19{,}5$ fois plus fortement} qu'un faux positif lors de l'optimisation de la fonction de perte. La Figure~\ref{fig:impact_poids} démontre expérimentalement la nécessité vitale de ce mécanisme : sans pondération, la Forêt Aléatoire et le SVM affichent un \textbf{rappel nul ($0{,}00\,\%$)} et la Régression Logistique plafonne à $2{,}00\,\%$, contre $64\,\%$ à $80\,\%$ dès l'activation de \texttt{class\_weight="balanced"}.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/fig7_impact_reequilibrage.png}
+    \caption{Comparaison expérimentale sur le jeu de test de l'entraînement standard (\texttt{class\_weight=None}) face à l'entraînement pondéré (\texttt{class\_weight="balanced"}) sur le Rappel et le $F_1$-score.}
+    \label{fig:impact_poids}
+\end{figure}
+
+\subsection{Réglage des hyperparamètres par validation croisée à 5 plis (Question 2.3)}
+Conformément à la règle d'or de l'évaluation supervisée, \textbf{le jeu de test ($1\,022$ patients) est intégralement sanctuarisé} et n'intervient à aucun moment dans le choix des hyperparamètres. Pour chaque algorithme, au moins un hyperparamètre structurant est optimisé à l'aide de \texttt{GridSearchCV} couplé à une \textbf{validation croisée stratifiée à $5$ plis} (\texttt{StratifiedKFold(n\_splits=5, shuffle=True, random\_state=42)}) sur les $4\,088$ lignes du jeu d'apprentissage, en maximisant le \textbf{$F_1$-score de la classe positive}. Le Tableau~\ref{tab:grilles_hyperparametres} récapitule les espaces de recherche explorés et les configurations optimales retenues.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Grilles d'hyperparamètres explorées par \texttt{GridSearchCV} ($5$ plis stratifiés sur l'apprentissage) et meilleures configurations obtenues.}
+    \label{tab:grilles_hyperparametres}
+    \resizebox{\textwidth}{!}{%
+    \rowcolors{2}{softgray}{white}
+    \begin{tabular}{@{}lp{6.2cm}p{4.2cm}c@{}}
+        \toprule
+        \textbf{Algorithme} & \textbf{Grille explorée (\texttt{param\_grid})} & \textbf{Meilleurs paramètres} & \textbf{$F_1$ CV (5 plis)} \\
+        \midrule
+        Arbre de Décision & \texttt{max\_depth} $\in \{3,4,5,6,8,10\}$ ; \texttt{min\_samples\_leaf} $\in \{5,10,20,30\}$ & \texttt{max\_depth = 10}, \texttt{min\_samples\_leaf = 10} & $0{,}2226 \pm 0{,}0215$ \\
+        Forêt Aléatoire & \texttt{n\_estimators} $\in \{100,200,300\}$ ; \texttt{max\_depth} $\in \{4,6,8,10\}$ ; \texttt{min\_samples\_leaf} $\in \{5,10\}$ & \texttt{n\_estimators = 300}, \texttt{max\_depth = 10}, \texttt{leaf = 5} & $\mathbf{0{,}2487 \pm 0{,}0271}$ \\
+        SVM (\texttt{SVC}) & \texttt{C} $\in \{0{,}1,\, 0{,}5,\, 1{,}0,\, 2{,}0,\, 5{,}0\}$ ; \texttt{kernel} $\in \{\texttt{'rbf'},\, \texttt{'linear'}\}$ & \texttt{C = 1.0}, \texttt{kernel = 'linear'} & $0{,}2212 \pm 0{,}0129$ \\
+        Régression Logistique & \texttt{C} $\in \{0{,}01,\, 0{,}05,\, 0{,}1,\, 0{,}5,\, 1{,}0,\, 5{,}0,\, 10{,}0\}$ & \texttt{C = 0.05} (régularisation $L_2$ forte) & $0{,}2314 \pm 0{,}0141$ \\
+        KNN & \texttt{n\_neighbors} ($k$) $\in \{3,5,7,11,15\}$ ; \texttt{weights} $\in \{\texttt{'uniform'},\, \texttt{'distance'}\}$ & \texttt{n\_neighbors = 3}, \texttt{weights = 'distance'} & $0{,}0978 \pm 0{,}0504$ \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+On remarque que la validation croisée sélectionne naturellement des hyperparamètres régularisés qui préviennent le surapprentissage : une forte pénalisation $L_2$ ($C = 0{,}05$) pour la Régression Logistique, un noyau linéaire ($C = 1{,}0$) pour le SVM, et une profondeur bornée (\texttt{max\_depth = 10}) assortie d'un effectif minimal par feuille pour les arbres.
+
+\subsection{Évaluation complète sur le jeu de test et comparaison visuelle (Question 2.2)}
+Une fois chaque meilleur pipeline réajusté sur l'ensemble du jeu d'apprentissage (\texttt{refit=True}), ses performances sont mesurées sur le jeu de test indépendant ($1\,022$ patients, dont $972$ indemnes et $50$ cas d'AVC). Le Tableau~\ref{tab:comparaison_globale} rassemble l'intégralité des métriques demandées, complétées visuellement par les matrices de confusion (Figure~\ref{fig:matrices_confusion}), les courbes ROC (Figure~\ref{fig:courbes_roc}) et l'histogramme comparatif multi-métriques (Figure~\ref{fig:comparaison_metriques}).
+
+\begin{table}[!htb]
+    \centering
+    \caption{Tableau comparatif général des cinq algorithmes optimisés sur le jeu de test indépendant ($1\,022$ patients, $50$ AVC positifs) et en validation croisée ($5$ plis sur l'apprentissage).}
+    \label{tab:comparaison_globale}
+    \resizebox{\textwidth}{!}{%
+    \rowcolors{2}{softgray}{white}
+    \begin{tabular}{@{}lcccccccrrrr@{}}
+        \toprule
+        \textbf{Algorithme} & \textbf{$F_1$ CV (5p)} & \textbf{Exact.} & \textbf{Préc.} & \textbf{Rappel} & \textbf{Spécif.} & \textbf{$F_1$ Test} & \textbf{AUC} & \textbf{VP} & \textbf{FN} & \textbf{FP} & \textbf{VN} \\
+        \midrule
+        \textbf{Rég. Logistique $\star$} & $0{,}2314$ & $74{,}56\%$ & $13{,}79\%$ & $\mathbf{80{,}00\%}$ & $74{,}28\%$ & $0{,}2353$ & $\mathbf{0{,}8419}$ & $40$ & $10$ & $250$ & $722$ \\
+        \textbf{Forêt Aléatoire} & $\mathbf{0{,}2487}$ & $81{,}21\%$ & $\mathbf{17{,}43\%}$ & $76{,}00\%$ & $81{,}48\%$ & $\mathbf{0{,}2836}$ & $0{,}8278$ & $38$ & $12$ & $180$ & $792$ \\
+        \textbf{SVM (linéaire)} & $0{,}2212$ & $73{,}19\%$ & $13{,}40\%$ & $\mathbf{82{,}00\%}$ & $72{,}74\%$ & $0{,}2303$ & $\mathbf{0{,}8419}$ & $\mathbf{41}$ & $\mathbf{9}$ & $265$ & $707$ \\
+        \textbf{Arbre de Décision} & $0{,}2226$ & $79{,}06\%$ & $13{,}39\%$ & $60{,}00\%$ & $80{,}04\%$ & $0{,}2190$ & $0{,}7084$ & $30$ & $20$ & $194$ & $778$ \\
+        \textbf{KNN ($k=3$)} & $0{,}0978$ & $\mathbf{93{,}44\%}$ & $9{,}52\%$ & $4{,}00\%$ & $\mathbf{98{,}05\%}$ & $0{,}0563$ & $0{,}5670$ & $2$ & $48$ & $19$ & $953$ \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig8_matrices_confusion.png}
+    \caption{Matrices de confusion obtenues sur le jeu de test ($1\,022$ patients). Le symbole $\star$ désigne le modèle retenu pour le déploiement applicatif.}
+    \label{fig:matrices_confusion}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.66\textwidth]{figures/fig9_courbes_roc.png}
+    \caption{Superposition des courbes ROC sur le jeu de test. La Régression Logistique et le SVM linéaire dominent l'espace ROC avec une aire sous la courbe $\text{AUC} = 0{,}842$, suivis de très près par la Forêt Aléatoire ($\text{AUC} = 0{,}828$).}
+    \label{fig:courbes_roc}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig10_comparaison_metriques.png}
+    \caption{Synthèse visuelle multi-métriques comparant la sensibilité, la spécificité, l'AUC-ROC et la stabilité du $F_1$-score entre validation croisée et jeu de test.}
+    \label{fig:comparaison_metriques}
+\end{figure}
+
+\subsubsection{Analyse critique des résultats expérimentaux}
+Trois constats scientifiques majeurs se dégagent de ces résultats :
+\begin{enumerate}
+    \item \textbf{Démonstration empirique du piège de l'exactitude avec KNN :} l'algorithme des $k$ plus proches voisins décroche de loin la meilleure exactitude ($93{,}44\,\%$) et la meilleure spécificité ($98{,}05\,\%$). Pourtant, sa matrice de confusion révèle un échec clinique total : sur $50$ patients victimes d'AVC dans le jeu de test, \textbf{KNN en manque $48$ ($\text{Rappel} = 4{,}00\,\%$, $\text{AUC} = 0{,}567$)} ! En grande dimension après encodage One-Hot ($21$ colonnes), le voisinage local de chaque cas d'AVC est submergé par la classe majoritaire saine ($95\,\%$).
+    \item \textbf{Pourquoi la Précision ($\approx 13{,}8\,\%$ à $17{,}4\,\%$) paraît-elle modeste sur tous les modèles ?} Il s'agit d'une propriété mathématique directe du théorème de Bayes lorsque la prévalence de base est faible ($P(M^+) = 4{,}87\,\%$). Même pour un test médical performant doté de $80\,\%$ de sensibilité et $74{,}3\,\%$ de spécificité, la Valeur Prédictive Positive vaut :
+    \[
+    \text{Précision} = \frac{0{,}80 \times 0{,}0489}{0{,}80 \times 0{,}0489 + (1 - 0{,}7428) \times 0{,}9511} \approx 13{,}8\,\%
+    \]
+    Autrement dit, le groupe identifié comme « positif » par le modèle présente un risque d'AVC près de \textbf{trois fois supérieur} à la population générale, tout en capturant $80\,\%$ de l'ensemble des cas réels !
+    \item \textbf{Excellente cohérence entre validation croisée et test :} pour la Régression Logistique ($F_1\text{ CV} = 0{,}2314$ vs $F_1\text{ Test} = 0{,}2353$) et le SVM ($0{,}2212$ vs $0{,}2303$), l'écart entre apprentissage validé et test est inférieur à $0{,}01$, prouvant l'absence totale de surapprentissage.
+\end{enumerate}
+
+\subsection{Justification du choix du modèle intégré à l'application (Question 2.4)}
+
+\begin{alerteclinique}{Quelle métrique privilégier en dépistage médical ?}
+En dépistage préventif de l'AVC, l'asymétrie du coût des erreurs est majeure :
+\begin{itemize}
+    \item \textbf{Un Faux Négatif ($FN$)} correspond à un patient réellement à haut risque d'AVC que l'application rassure à tort par un voyant vert (\texttt{NÉGATIF}), le privant d'une prise en charge préventive (contrôle tensionnel, traitement anticoagulant ou antiagrégant) avec un risque vital engagé.
+    \item \textbf{Un Faux Positif ($FP$)} correspond à un patient sain orienté vers un bilan médical préventif (mesure tensionnelle, bilan lipidique ou écho-Doppler cervical), examen non invasif et sans danger.
+\end{itemize}
+Nous privilégions par conséquent en priorité le \textbf{Rappel (Sensibilité)} et l'\textbf{AUC-ROC}, sous contrainte de maintenir une \textbf{Spécificité $\ge 70\,\%$} et un bon \textbf{$F_1$-score} afin de conserver un outil de triage cliniquement pertinent.
+\end{alerteclinique}
+
+L'analyse du Tableau~\ref{tab:comparaison_globale} place trois candidats sérieux en tête : le \textbf{SVM linéaire}, la \textbf{Régression Logistique} et la \textbf{Forêt Aléatoire}. Nous retenons la \textbf{Régression Logistique pondérée ($C = 0{,}05$)} pour l'intégration dans l'application finale sur la base de quatre arguments décisifs :
+\begin{enumerate}
+    \item \textbf{Pouvoir discriminant maximal et haute sensibilité :} elle atteint la \textbf{meilleure AUC-ROC du banc d'essai ($0{,}8419$, ex-\ae quo avec le SVM)} et détecte \textbf{$80{,}00\,\%$ des AVC du jeu de test} ($40$ patients détectés sur $50$, soit seulement $10$ faux négatifs, contre $12$ pour la Forêt Aléatoire et $20$ pour l'Arbre de Décision).
+    \item \textbf{Meilleur équilibre que le SVM linéaire :} à AUC identique ($0{,}8419$), la Régression Logistique surpasse le SVM en $F_1$-score de validation croisée ($0{,}2314$ contre $0{,}2212$), en $F_1$-score de test ($0{,}2353$ contre $0{,}2303$), en spécificité ($74{,}28\,\%$ contre $72{,}74\,\%$, évitant $15$ faux positifs) et en rapidité d'entraînement.
+    \item \textbf{Cohérence de la probabilité affichée à l'utilisateur (point technique crucial) :} dans \texttt{scikit-learn}, \texttt{SVC(probability=True, class\_weight="balanced")} ajuste sa calibration de Platt (\texttt{predict\_proba}) sans pondération de classes, alors que \texttt{predict()} utilise l'hyperplan pondéré. Il en résulte qu'un patient prédit \texttt{POSITIF} par le SVM peut afficher une probabilité estimée de seulement $34\,\%$, ce qui serait incohérent et déroutant pour l'utilisateur de l'application ! À l'inverse, la Régression Logistique pondérée délivre une probabilité postérieure parfaitement cohérente avec sa frontière de décision ($\text{probabilité} \ge 50\,\% \Longleftrightarrow \text{voyant ROUGE POSITIF}$, vérifiée sur $100\,\%$ des individus).
+    \item \textbf{Transparence et interprétabilité médicale :} comme l'illustre la Figure~\ref{fig:importance_variables}, ses coefficients standardisés confirment parfaitement la littérature médicale : l'\textbf{âge} est le prédicteur prédominant, suivi de l'\textbf{hypertension artérielle}, de la \textbf{glycémie moyenne}, du \textbf{tabagisme actif ou passé} et des \textbf{antécédents cardiaques}.
+\end{enumerate}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig11_importance_variables.png}
+    \caption{Interprétabilité clinique croisée : importance de Gini des variables dans la Forêt Aléatoire (à gauche) et coefficients standardisés de la Régression Logistique retenue (à droite ; en rouge les facteurs accroissant le risque d'AVC, en bleu les modalités protectrices).}
+    \label{fig:importance_variables}
+\end{figure}
+
+\subsection{Sauvegarde du pipeline complet avec \texttt{joblib.dump} (Question 2.5)}
+Afin que l'application graphique puisse recharger instantanément le modèle sans réentraîner ni recalculer manuellement les médianes ou les paramètres de normalisation, l'objet \texttt{Pipeline} complet (incluant le \texttt{ColumnTransformer} ajusté sur \texttt{X\_train} et le classifieur \texttt{LogisticRegression} optimisé) est sérialisé avec ses métadonnées dans le fichier \texttt{models/modele\_avc.joblib} :
+
+\begin{lstlisting}[style=pythonstyle, caption={Sauvegarde atomique du prétraitement et du modèle retenu (\texttt{analyse\_et\_entrainement.py}).}]
+artefact_sauvegarde = {
+    "pipeline": meilleur_pipeline,          # ColumnTransformer + LogisticRegression(C=0.05)
+    "nom_modele": "Régression Logistique",
+    "cible": "stroke",
+    "classe_positive": 1,
+    "colonnes_entree": list(X.columns),
+    "colonnes_numeriques": colonnes_num,
+    "colonnes_categorielles": colonnes_cat,
+    "metriques_test": resultats_modeles[meilleur_nom],
+}
+joblib.dump(artefact_sauvegarde, "models/modele_avc.joblib")
+\end{lstlisting}
+
+% ============================================================================
+% SECTION 4 : PARTIE 3 - APPLICATION GRAPHIQUE STREAMLIT
+% ============================================================================
+\section{Partie 3 -- Conception et démonstration de l'application Streamlit}
+
+\subsection{Architecture fonctionnelle et respect du cahier des charges (Questions 3.1 à 3.5)}
+L'application web interactive a été développée avec le framework \textbf{Streamlit} dans le fichier \texttt{app.py} (lancée via \texttt{streamlit run app.py}). Son interface, entièrement francisée et structurée en trois étapes visuelles inspirées de la maquette officielle, couvre l'ensemble des exigences fonctionnelles et ergonomiques :
+
+\begin{enumerate}
+    \item \textbf{Chargement et inspection dynamique de tout fichier CSV (3.1) :} l'utilisateur peut glisser-déposer n'importe quel fichier CSV médical via \texttt{st.file\_uploader} (avec détection automatique du séparateur virgule ou point-virgule, de l'encodage UTF-8 / Latin-1 et des marqueurs manquants \texttt{"N/A"} ou \texttt{"?"}), ou cocher directement le jeu de données AVC intégré. L'interface affiche aussitôt quatre compteurs synthétiques (fichier actif, nombre de lignes, nombre de colonnes, total de valeurs manquantes), un onglet d'aperçu des dix premières lignes et un tableau détaillant le nombre et le pourcentage de valeurs manquantes (explicites \texttt{NaN} et implicites \texttt{"Unknown"}) par colonne.
+    \item \textbf{Entraînement interactif ou rechargement du modèle sauvegardé (3.2) :} l'utilisateur sélectionne la colonne cible (\texttt{stroke} par défaut), la modalité positive (\texttt{1}), les éventuelles colonnes identifiants à écarter (\texttt{id} exclue automatiquement) et l'algorithme parmi les cinq étudiés. Deux boutons permettent soit d'\textbf{entraîner en direct} un nouveau pipeline sur $80\,\%$ des données, soit de \textbf{recharger instantanément} \texttt{models/modele\_avc.joblib} via \texttt{joblib.load}. La persistance entre interactions est assurée par \texttt{st.session\_state}. Sont alors affichés côte à côte sur le jeu de test ($20\,\%$) : six indicateurs clés (\texttt{st.metric}), la \textbf{matrice de confusion annotée}, le \textbf{rapport de classification par classe} et la \textbf{courbe ROC avec son AUC} (Figure~\ref{fig:capture_evaluation}).
+    \item \textbf{Formulaire patient dynamique auto-adaptatif (3.3) :} les champs de saisie sont construits automatiquement à partir des colonnes explicatives actives du jeu de données :
+    \begin{itemize}
+        \item chaque \textbf{variable numérique continue} (\texttt{age}, \texttt{avg\_glucose\_level}, \texttt{bmi}) génère un champ numérique \texttt{st.number\_input} borné et \textbf{initialisé par défaut à la médiane} calculée sur le jeu d'apprentissage ;
+        \item chaque \textbf{variable catégorielle ou binaire} (\texttt{gender}, \texttt{hypertension}, \texttt{heart\_disease}, \texttt{ever\_married}, \texttt{work\_type}, \texttt{Residence\_type}, \texttt{smoking\_status}) génère une \textbf{liste déroulante} \texttt{st.selectbox} proposant uniquement les modalités valides observées.
+    \end{itemize}
+    \item \textbf{Voyant lumineux de prédiction et probabilité estimée (3.4) :} la soumission du formulaire transmet le vecteur patient brut au \texttt{Pipeline} complet (qui applique l'imputation, le \texttt{StandardScaler} et le \texttt{OneHotEncoder} exactement avec les paramètres d'apprentissage) et affiche un composant visuel HTML/CSS dédié : \textbf{voyant circulaire ROUGE (\texttt{POSITIF})} si la classe prédite est positive, ou \textbf{voyant circulaire VERT (\texttt{NÉGATIF})} dans le cas contraire, accompagné de la probabilité estimée en pourcentage.
+    \item \textbf{Éthique pédagogique et robustesse aux erreurs (3.5) :} un encadré d'avertissement permanent rappelle en haut d'écran que \textit{« l'application est un outil pédagogique qui ne remplace pas un avis médical »}. De plus, toutes les erreurs courantes (fichier CSV vide ou corrompu, cible comportant moins de deux classes, incompatibilité de colonnes lors du rechargement de \texttt{modele\_avc.joblib} sur un autre CSV, champ non renseigné) sont interceptées proprement par des messages explicites \texttt{st.error} sans jamais provoquer de plantage Python.
+\end{enumerate}
+
+\begin{figure}[!htb]
+    \centering
+    \setlength{\fboxsep}{2pt}
+    \fbox{\includegraphics[width=0.80\textwidth]{figures/capture_app_evaluation.png}}
+    \caption{Capture d'écran réelle de l'application Streamlit (\texttt{app.py}) -- Étapes 1 et 2 : bandeau pédagogique, chargement de \texttt{healthcare-dataset-stroke-data.csv} ($5\,110 \times 12$, $201$ \texttt{NaN}), rechargement du modèle sauvegardé et affichage simultané de la matrice de confusion, du rapport de classification et de la courbe ROC ($\text{AUC}=0{,}842$).}
+    \label{fig:capture_evaluation}
+\end{figure}
+
+\subsection{Démonstration sur deux profils cliniques contrastés}
+Conformément aux exigences des livrables, les Figures~\ref{fig:capture_positif} et~\ref{fig:capture_negatif} présentent deux captures d'écran de la section de prédiction individuelle de notre application illustrant un cas positif et un cas négatif :
+
+\begin{itemize}
+    \item \textbf{Scénario clinique A -- Profil gériatrique cumulant les facteurs de risque (Prédiction POSITIVE, Figure~\ref{fig:capture_positif}) :} patient masculin (\texttt{Male}) âgé de \textbf{$76{,}0$ ans}, présentant une hypertension artérielle (\texttt{1 -- Oui}) et un antécédent de cardiopathie (\texttt{1 -- Oui}), marié, travailleur indépendant en milieu urbain, avec une hyperglycémie marquée (\texttt{avg\_glucose\_level} $= 228{,}5$ mg/dL), une obésité modérée (\texttt{bmi} $= 34{,}2$ $\text{kg/m}^2$) et un statut d'ancien fumeur (\texttt{formerly smoked}). Le pipeline déclenche immédiatement le \textbf{voyant ROUGE « POSITIF »} avec une \textbf{probabilité estimée de $93{,}1\,\%$}, recommandant une orientation vers un bilan médical préventif.
+    \item \textbf{Scénario clinique B -- Profil adulte jeune sans facteur de risque (Prédiction NÉGATIVE, Figure~\ref{fig:capture_negatif}) :} patiente (\texttt{Female}) âgée de \textbf{$26{,}0$ ans}, sans hypertension (\texttt{0 -- Non}) ni maladie cardiaque (\texttt{0 -- Non}), célibataire, salariée du secteur privé en zone urbaine, normoglycémique (\texttt{avg\_glucose\_level} $= 86{,}4$ mg/dL), de corpulence normale (\texttt{bmi} $= 22{,}8$ $\text{kg/m}^2$) et n'ayant jamais fumé (\texttt{never smoked}). L'application affiche le \textbf{voyant VERT « NÉGATIF »} avec une \textbf{probabilité estimée du risque réduite à $7{,}2\,\%$}.
+\end{itemize}
+
+\begin{figure}[!htb]
+    \centering
+    \setlength{\fboxsep}{2pt}
+    \fbox{\includegraphics[width=0.92\textwidth]{figures/capture_app_positif.png}}
+    \caption{Capture d'écran de l'application Streamlit -- Cas d'une \textbf{prédiction POSITIVE} : formulaire patient et affichage du voyant rouge \texttt{POSITIF} avec une probabilité estimée de $93{,}1\,\%$.}
+    \label{fig:capture_positif}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \setlength{\fboxsep}{2pt}
+    \fbox{\includegraphics[width=0.92\textwidth]{figures/capture_app_negatif.png}}
+    \caption{Capture d'écran de l'application Streamlit -- Cas d'une \textbf{prédiction NÉGATIVE} : formulaire patient et affichage du voyant vert \texttt{NÉGATIF} avec une probabilité estimée de $7{,}2\,\%$.}
+    \label{fig:capture_negatif}
+\end{figure}
+
+% ============================================================================
+% SECTION 5 : LIMITES DU TRAVAIL, PERSPECTIVES ET CONCLUSION
+% ============================================================================
+\section{Limites du travail, perspectives et conclusion générale}
+
+\subsection{Limites scientifiques, cliniques et méthodologiques}
+Malgré la rigueur du protocole mis en œuvre (absence de fuite de données, stratification, validation croisée et calibration probabiliste), une démarche honnête en informatique médicale impose de souligner cinq limites inhérentes à cette étude :
+
+\begin{enumerate}
+    \item \textbf{Absence de biomarqueurs cliniques majeurs dans le jeu de données :} plusieurs déterminants physiopathologiques essentiels du score de risque neurovasculaire (tels que le score clinique de Framingham ou CHA\textsubscript{2}DS\textsubscript{2}-VASc) ne figurent pas dans le fichier Kaggle : valeurs chiffrées de la pression artérielle systolique et diastolique en mmHg (réduite ici à un simple booléen $0/1$), présence spécifique d'une fibrillation auriculaire, bilan lipidique (cholestérol LDL/HDL, triglycérides), hémoglobine glyquée ($\text{HbA}_{1c}$), sédentarité et antécédents familiaux d'AVC.
+    \item \textbf{Nature transversale et non longitudinale des observations :} le jeu de données ne précise ni la date de survenue de l'AVC ni l'horizon temporel de prédiction (risque à $1$ an, $5$ ans ou $10$ ans), et ne distingue pas les AVC ischémiques des AVC hémorragiques dont les mécanismes étiologiques diffèrent partiellement.
+    \item \textbf{Proportion élevée de statuts tabagiques inconnus ($30{,}22\,\%$) :} près d'un tiers de la cohorte porte l'étiquette \texttt{"Unknown"} sur \texttt{smoking\_status}, ce qui atténue mécaniquement le pouvoir discriminant réel de l'exposition tabagique mesuré par les modèles.
+    \item \textbf{Taux de faux positifs inhérent à la faible prévalence ($4{,}87\,\%$) :} afin d'atteindre $80\,\%$ de sensibilité en dépistage, le modèle accepte une spécificité de $74{,}3\,\%$ ($250$ faux positifs sur $972$ sujets sains en test). Bien qu'acceptable pour un pré-filtrage non invasif, ce taux générerait un volume important de consultations préventives s'il était déployé tel quel à grande échelle sans examen de second niveau.
+    \item \textbf{Absence de validation externe multicentrique :} le modèle a été entraîné et évalué sur une unique source populationnelle ; sa transposition directe à des patients hospitalisés au Maroc nécessiterait un réétalonnage local tenant compte des spécificités démographiques et épidémiologiques nationales.
+\end{enumerate}
+
+\subsection{Perspectives d'amélioration technique et fonctionnelle}
+Plusieurs prolongements permettraient de faire évoluer ce prototype pédagogique vers un système d'aide à la décision plus avancé :
+\begin{itemize}
+    \item \textbf{Ajustement interactif du seuil de décision $\tau$ et courbes Précision-Rappel :} permettre au médecin utilisateur de régler le seuil d'alerte $\tau \in [0{,}20 \,;\, 0{,}80]$ selon qu'il privilégie un dépistage ultra-sensible en médecine générale ou un ciblage plus spécifique.
+    \item \textbf{Techniques de rééchantillonnage hybrides et boosting de gradient :} évaluer l'algorithme \texttt{SMOTE-NC} (adapté aux mélanges de variables continues et catégorielles, strictement encapsulé dans un pipeline \texttt{imbalanced-learn} pour ne sur-échantillonner que les plis d'entraînement) ainsi que des modèles \texttt{XGBoost} ou \texttt{LightGBM} suivis d'une calibration isotonique (\texttt{CalibratedClassifierCV}).
+    \item \textbf{Explicabilité locale par patient (valeurs de Shapley / SHAP) :} afficher sous le voyant rouge ou vert un graphique en cascade (\textit{waterfall plot}) détaillant la contribution individuelle de chaque variable saisie dans le score du patient examiné (par exemple : $+38\,\%$ liés à l'âge de $76$ ans, $+14\,\%$ liés à la glycémie à $228$ mg/dL, $+11\,\%$ liés à l'hypertension).
+\end{itemize}
+
+\subsection{Conclusion générale}
+Ce mini-projet nous a permis de maîtriser l'ensemble du cycle de vie d'un système d'intelligence artificielle appliquée à la santé digitale, depuis l'audit critique d'un jeu de données médicales imparfait jusqu'à son déploiement dans une application web interactive. Face au défi central du sujet \textit{Accident Vasculaire Cérébral} -- un déséquilibre sévère où moins de $5\,\%$ des patients sont positifs -- nous avons démontré théoriquement et expérimentalement pourquoi l'exactitude globale est illusoire ($93{,}4\,\%$ pour un modèle KNN incapable de repérer $96\,\%$ des AVC) et comment l'association d'un découpage stratifié sans fuite de données, d'un \texttt{Pipeline} de prétraitement robuste et d'une pondération des coûts d'erreur (\texttt{class\_weight="balanced"}) permet d'atteindre une sensibilité clinique de $80{,}0\,\%$ et une AUC-ROC de $0{,}842$.
+
+Au-delà des performances algorithmiques, l'intégration du pipeline \texttt{joblib} au sein de l'interface \textbf{Streamlit} illustre concrètement comment traduire un modèle mathématique en un outil ergonomique, explicite et sécurisé au service de la formation et de la prévention en santé.
+
+\vspace{0.4cm}
+\section*{Références bibliographiques et documentaires}
+\addcontentsline{toc}{section}{Références bibliographiques et documentaires}
+\begin{enumerate}[label={[\arabic*]}]
+    \item \textbf{Fedesoriano (2021).} \textit{Stroke Prediction Dataset} ($5\,110$ clinical records, $12$ attributes). Kaggle Healthcare Datasets Repository.
+    \item \textbf{Pedregosa, F. et al. (2011).} \textit{Scikit-learn: Machine Learning in Python}. Journal of Machine Learning Research (JMLR), 12, pp.~2825--2830. Documentation officielle des modules \texttt{Pipeline}, \texttt{ColumnTransformer} et \texttt{GridSearchCV}.
+    \item \textbf{Organisation Mondiale de la Santé (OMS).} \textit{Accidents vasculaires cérébraux : facteurs de risque cardiovasculaires et stratégies de prévention primaire}. Rapports techniques en santé publique.
+    \item \textbf{He, H., \& Garcia, E. A. (2009).} \textit{Learning from Imbalanced Data}. IEEE Transactions on Knowledge and Data Engineering, 21(9), pp.~1263--1284.
+    \item \textbf{Streamlit Documentation (2026).} \textit{Building Interactive Data and Clinical Decision Support Applications in Python}. \url{https://docs.streamlit.io}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,19 @@
+# Environnement virtuel Python et caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Fichiers auxiliaires de compilation LaTeX
+rapport/*.aux
+rapport/*.log
+rapport/*.out
+rapport/*.toc
+rapport/*.synctex.gz
+rapport/assets/logo-*.png
+
+# Fichiers système / éditeur / énoncé local
+.DS_Store
+.streamlit/secrets.toml
+Mini Projet.pdf
