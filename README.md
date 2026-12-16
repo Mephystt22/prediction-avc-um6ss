@@ -4,7 +4,7 @@
 **Université Mohammed VI des Sciences et de la Santé (UM6SS) — ESIM6 Rabat**  
 *3e Année Licence Informatique Décisionnelle en Santé Digitale*
 
-**Réalisé par :** Anass Ait Bassou, Othmane Benghniya, Aya Abrihmati, Saad Elidrissi El Hassan
+**Réalisé par :** Aya Abrihmati, Saad Elidrissi El Hassan
 
 ---
 
